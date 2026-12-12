@@ -18,7 +18,7 @@ const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8')
     .replaceAll('{{APK_URL}}', escapeHtml(config.apkUrl))
     .replaceAll('{{REPO}}', escapeHtml(config.repo));
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
-fs.copyFileSync(path.join(SITE, 'playground.css'), path.join(OUT, 'playground.css'));
+for (const name of ['playground.css', 'og.png']) fs.copyFileSync(path.join(SITE, name), path.join(OUT, name));
 for (const name of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'shortcut-icon.png']) {
     fs.copyFileSync(path.join(ROOT, 'public', name), path.join(OUT, name));
 }
